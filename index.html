@@ -2617,8 +2617,8 @@ NUIT.push(nt=>{uJ.value.setRGB(lerp(1,1.08,nt),lerp(.95,.84,nt),lerp(.87,.52,nt)
  // ombre douce des lettres noires sur le verre blanc ; la nuit, lueur des lettres blanches sur le bandeau
  const plat=(c,o)=>new T.MeshBasicMaterial({vertexColors:true,alphaMap:tF,transparent:true,depthWrite:false,opacity:o,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4,...c}),mO=plat({},.3),mH=plat({blending:T.AdditiveBlending},0),oO=maille(OMB,mO,gEns,{nu:1}),oH=maille(HAL,mH,gEns,{nu:1});if(oO)oO.renderOrder=1;if(oH)oH.renderOrder=1;
  NUIT.push(nt=>{mF.emissiveIntensity=lerp(.7,1.35,nt);mL.emissiveIntensity=lerp(.75,1.7,nt);mH.opacity=.5*nt;mO.opacity=.3-.12*nt;if(oH)oH.visible=nt>.02});
- // Michael Kors : l'enseigne se montre avec le projet de la cellule B06a
- if(MK.length){const g=new T.Group(),R=seau();for(const e of MK)lettres(e.des,e.f,0,e.y-e.H/2,e.H,e.o+.001,.045,R,R,NOIR,NOIR);maille(R,mR,g);const joindre=()=>{try{gP.mk.add(g);kick(2)}catch{setTimeout(joindre,300)}};setTimeout(joindre,0)}
+ // Michael Kors : enseigne toujours montrée (Mohamed, 24/12/2026), la boutique est en travaux
+ if(MK.length){const g=new T.Group(),R=seau();for(const e of MK)lettres(e.des,e.f,0,e.y-e.H/2,e.H,e.o+.001,.045,R,R,NOIR,NOIR);maille(R,mR,g);gEns.add(g)}
 
  // ---------- visuels blancs collés sur les vitrines sans boutique : un par vitrage, jusqu'à 3,00 m, sobres et sans texte
  const mV=std({vertexColors:true,roughness:.62,envMapIntensity:.55,side:D,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6}),VH=seau(),VC=seau(),VM=seau();for(const v of VIT){const o=maxi(v.s,.03)+.012,b=v.c==='B06a'?VM:cells.find(c=>c.code===v.c)?.zo==='couronne'?VC:VH,y1=b===VC?3.08:3,p=(t,y)=>[lerp(v.x0,v.x1,t)+v.nx*o,y,lerp(v.z0,v.z1,t)+v.nz*o],N=[v.nx,0,v.nz],r=(a,c,d,e,k)=>met(b,[p(a,d),p(c,d),p(c,e),p(a,d),p(c,e),p(a,e)],N,k),s=v.nz*(v.x1-v.x0)-v.nx*(v.z1-v.z0)>0;const R_=(a,c,d,e,k)=>s?r(a,c,d,e,k):r(1-a,1-c,d,e,k);R_(0,1,.1,y1,'#f4f3ef')}
