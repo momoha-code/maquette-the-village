@@ -2745,23 +2745,27 @@ const gP={};
   const K=X_DAMIER.kio,H=new Geo;H.mur('blanc',K,.03,1.02);H.poly('bois',retrait(K,-.04),1.05);H.mur('bois',retrait(K,-.04),1.01,1.05);H.poly('blanc',retrait(K,-.3),2.72);H.mur('blanc',retrait(K,-.3),2.54,2.72);H.poly('blanc',retrait(K,-.3),2.54,[],true);H.done(g);inst(boite,M.inox,K.map(p=>[p[0],1.02,p[1],p[0],2.6,p[1],.06,.06]),barre,g);
   nomme('Place centrale, projet',[-42.7,-18],4,g)}
  {const g=gP.kio=grp();PRJ.kio.forEach(([x,z],i)=>{emprise(g,Array.from({length:20},(_,k)=>[x+2.4*Math.cos(k*Math.PI/10),z+2.4*Math.sin(k*Math.PI/10)]),3.2);nomme('Kiosque '+(i+1),[x,z],4,g)})}
- // extension de Levi's (F06) : emprise du plan général du projet (120 m2 entre la cellule, la couronne et le portail) ; vitrage en trames de 2 m côté mail ; hauteur, aspect et aménagement figurés
- {const g=gP.levis=grp(),A=[17.27,37.77],B=[29.8,33.24],C_=[31.55,43.59],E=[19.8,45.61],P=[A,B,C_,E],H=4.2,HV=3.05,G=new Geo,u=[.94,-.34],n=[.34,.94],f=(s,t)=>[A[0]+u[0]*s+n[0]*t,A[1]+u[1]*s+n[1]*t],mu=(m,a,b,y0,y1,e)=>inst(boite,m,[[a[0],(y0+y1)/2,a[1],b[0],(y0+y1)/2,b[1],e,y1-y0]],barre,g);
+ // extension de Levi's (F06) : emprise du plan général du projet (120 m2 entre la cellule, la couronne et le portail) ; vitrage en trames de 2 m côté mail, au niveau et à l'aspect des vitrines de la cellule (4,20 m) ; toiture et aménagement figurés
+ {const g=gP.levis=grp(),A=[17.27,37.77],B=[29.8,33.24],C_=[31.55,43.59],E=[19.8,45.61],P=[A,B,C_,E],H=4.5,HV=4.2,G=new Geo,u=[.94,-.34],n=[.34,.94],f=(s,t)=>[A[0]+u[0]*s+n[0]*t,A[1]+u[1]*s+n[1]*t],mu=(m,a,b,y0,y1,e)=>inst(boite,m,[[a[0],(y0+y1)/2,a[1],b[0],(y0+y1)/2,b[1],e,y1-y0]],barre,g);
   LAC.levis=P;
   M.lePar=std({map:tex(512,512,(c,w)=>{const h=hasard(207);for(let j=0;j<8;j++){let x=-h()*200;while(x<w){const l=150+h()*170,v=h();c.fillStyle=`rgb(${150+v*28|0},${112+v*24|0},${76+v*20|0})`;c.fillRect(x,j*64,l,64);c.strokeStyle='rgba(70,46,28,.2)';for(let k=0;k<7;k++){const y=j*64+h()*64;c.beginPath();c.moveTo(x,y);c.lineTo(x+l,y+(h()-.5)*6);c.stroke()}c.fillStyle='rgba(50,34,22,.6)';c.fillRect(x,j*64,1.5,64);x+=l}c.fillRect(0,j*64,w,1.5)}},1/1.2,1/1.2),roughness:.55,envMapIntensity:.4,side:D,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-24});
   M.lePla=std({color:0xf3f1ec,roughness:.9,side:D,emissive:0xfff1dc,emissiveIntensity:.35});M.leObj=std({color:0xffffff,roughness:.8,envMapIntensity:.35});NUIT.push(v=>{M.lePla.emissiveIntensity=.35+.55*v});
-  G.poly('lePar',P,.06);G.poly('lePla',P,HV+.05,[],true);G.poly('mem',P,H);G.done(g);
+  G.poly('lePar',P,.06);G.poly('lePla',P,HV-.06,[],true);G.poly('mem',P,H);G.done(g);
   mu(M.blanc,A,B,.03,H,.12);mu(M.blanc,E,C_,.03,H,.12);mu(M.band,B,C_,.03,H,.16);mu(M.blanc,A,E,HV,H,.14);
-  // vitrage : montants tous les 2 m depuis la cellule, comme au plan
-  const L=Math.hypot(E[0]-A[0],E[1]-A[1]),w=k=>[lerp(A[0],E[0],k/L),lerp(A[1],E[1],k/L)],vi=inst(boite,verre({op:.1}),[[A[0],(HV+.1)/2,A[1],E[0],(HV+.1)/2,E[1],.02,HV-.1]],barre,g);vi.castShadow=false;vi.renderOrder=3;
-  inst(boite,M.noir,[...[.04,2,4,6,8,L-.04].map(k=>{const p=w(k);return[p[0],.05,p[1],p[0],HV,p[1],.06,.06]}),[A[0],.08,A[1],E[0],.08,E[1],.07,.1],[A[0],HV-.03,A[1],E[0],HV-.03,E[1],.07,.07]],barre,g);
+  {const q=f(.12,.1),w=f(13.2,.1),x=[31.4,43.5],y=[19.95,45.46];mu(M.lePla,q,w,.06,HV-.06,.03);mu(M.lePla,[29.68,33.4],x,.06,HV-.06,.03);mu(M.lePla,y,x,.06,HV-.06,.03)}
+  // vitrage repris des vitrines de la cellule : verre sérigraphié en haut, joints clairs tous les 2 m, profils haut et bas
+  {const L=Math.hypot(E[0]-A[0],E[1]-A[1]),t=[(E[0]-A[0])/L,(E[1]-A[1])/L],m=[-t[1],t[0]],V={p:[],c:[],u:[]},W={p:[],c:[],u:[]},Z=[0,2,4,6,8,L],Q=(x,y)=>[A[0]+t[0]*x+m[0]*.003,y,A[1]+t[1]*x+m[1]*.003];
+   for(let k=0;k<5;k++)hmG(V,A,t,m,Z[k],Z[k+1],0,.03,4.134);for(const x of Z)hmQ(W,Q(x-.011,.04),Q(x+.011,.04),Q(x+.011,4.134),Q(x-.011,4.134),HMT.joint);
+   hmB(W,A,t,m,0,L,-.0635,.004,4.134,4.2,HMT.alu);hmB(W,A,t,m,0,L,-.07,.006,0,.045,HMT.pied);
+   const X=(B,k,n,mat)=>{const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(B.p,3));q.setAttribute(k,new T.Float32BufferAttribute(B[k==='uv'?'u':'c'],n));q.computeVertexNormals();const o=new T.Mesh(q,mat);g.add(o);return o};
+   X(W,'color',3,M.hmDet);X(V,'uv',2,M.hmVer).renderOrder=3}
   // aménagement figuré : rayonnages de jeans le long des murs, tables au centre
   const h=hasard(501),O=[],an=Math.atan2(-u[1],u[0]),bx=(s,t,y,a,b,c,k)=>{const p=f(s,t);O.push([p[0],y+b/2,p[1],a,b,c,k])},BL=['#27364f','#34486a','#1d2838','#4b6488','#6d86a6','#2b2d33','#8c9bb0','#3b4c66'],ch=()=>BL[h()*BL.length|0],
    ray=(s,t,l,pr,d)=>{bx(s,t,.06,l,2.35,pr,'#7a5637');for(let y=0;y<5;y++)for(let i=0;i<4;i++)if(h()<.93)bx(s-l/2+(i+.5)*l/4,t+d*(pr/2-.02),.22+y*.44,l/4-.05,.2+h()*.12,.12,ch())};
   for(let i=0;i<7;i++)ray(1.2+i*1.5,.3,1.42,.42,1);ray(12.15,.42,1.7,.76,1);for(let i=0;i<7;i++){const s=1.2+i*1.5;ray(s,8.2+.178*s-.36,1.42,.42,-1)}
   for(let i=0;i<3;i++)for(let j=0;j<2;j++){const s=2.8+i*3.3,t=3.1+j*2.4;bx(s,t,.78,1.9,.06,.95,'#8a6642');for(const[a,b]of[[-.85,-.4],[.85,-.4],[-.85,.4],[.85,.4]])bx(s+a,t+b,.06,.06,.72,.06,'#26282b');for(let k=0;k<5;k++)bx(s-.74+k*.37,t+(h()-.5)*.3,.84,.31,.06+h()*.16,.42,ch())}
   const c=new T.Color();inst(boite,M.leObj,O,o=>{O3.position.set(o[0],o[1],o[2]);O3.rotation.y=an;O3.scale.set(o[3],o[4],o[5]);return c.set(o[6])},g);
-  nomme('Levi’s, extension',ctr(P),4.6,g)}
+  nomme('Levi’s, extension',ctr(P),4.9,g)}
  for(const k in gP)gP[k].visible=false}
 // 99-plantation.js
 // ---------- plantation : pose le relevé, les massifs, les toitures et toutes les demandes plante() des autres modules, puis affiche chaque plante selon sa distance à l'œil
@@ -2930,7 +2934,7 @@ bs.onclick=()=>ouvre(bs,()=>{side.innerHTML=`<h2>Sources</h2><div id="src"><ul>
 <li>Intérieurs : 89 locaux d'après un plan d'aménagement de l'enseigne, posé sur la cellule ; les autres figurés d'après leur activité.</li>
 <li>Voies, parkings et espaces verts : relevé de géomètre et photo aérienne de l'IGN ; arbres placés d'après le LiDAR.</li>
 <li>Quartier : photo BD ORTHO, bâtiments et rues BD TOPO, relief LiDAR HD ; relief lointain RGE ALTI. Source : IGN, licence ouverte Etalab 2.0, données lues le 23/12/2026.</li></ul>
-<h2>Représentation indicative</h2><ul><li>Extension de Levi's : emprise d'après le plan du projet du 17/12/2026 ; hauteur, façade et aménagement figurés.</li>
+<h2>Représentation indicative</h2><ul><li>Extension de Levi's : emprise d'après le plan du projet du 17/12/2026 ; vitrage au niveau de celui de la cellule, toiture et aménagement figurés.</li>
 <li>Pin taillé de la place centrale : pied d'après le relevé du géomètre, forme d'après photos ; côté sud figuré.</li>
 <li>Place centrale : à droite du bassin, dalle béton et gazon synthétique en attendant l'aménagement ; en projet, kiosque et revêtement gris non définis au plan ; sols étendus à tout le centre : même pose que le plan de la place, tracé et teinte de la pierre beige figurés.</li><li>Intérieurs : hauteurs, teintes et marchandises ; les plans d'aménagement datent pour beaucoup de l'ouverture du centre et l'agencement a pu changer.</li><li>Plantes, passants, voitures, terrasses, jets d'eau.</li><li>Ossature : assemblages non dessinés ; quelques pièces sans cote lisible, placées d'après leurs voisines.</li></ul></div>`});
 
