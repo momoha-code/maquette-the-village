@@ -3203,9 +3203,9 @@ const uAngle=NORD;
    {titre:'L’ossature',texte:'La structure du centre, seule : hameaux, couronne et parking.',faire:()=>affiche('ossature')},
    {titre:'The Village la nuit',texte:'Les vitrines s’allument tout autour du lac et se reflètent dans l’eau.',faire:()=>{nuit(22.5);voir('Lac')}}]},
   ()=>[...cells,...tags].map(c=>({o:c,l:c.l,p:[c.lp[0],c.y+c.h+(c.loin?3:1.4),c.lp[1]],vis:(c.si?c.si():existe(c)||c===sel||nu&&c.cat!=='réserve')&&(c===sel||C.position.y>4&&!(c.loin&&cam.r<=(uTel()?620:340)))})),420);
- // lien direct : ?projet=levis, damier, damierT, beige ou place ouvre la page sur ce projet, déjà affiché ; &heure=22.5 la même vue de nuit. Place centrale : sols et massifs seuls
- {const q=new URLSearchParams(location.search),n=q.get('projet'),h=+q.get('heure'),al=()=>go(...VD(-57,-30,4.5,-68,-58,.5)),W={levis:()=>go(...VD(8.5,43.5,2.8,19.5,41.5,1.7)),damier:al,damierT:al,beige:al,place:()=>go(...VD(-36,-9,4.6,-54,-20,.2))};
-  if(Object.hasOwn(W,n)){const fixe=()=>{if(goal)goal.k=1;kick(4)};setTimeout(fixe,0);setTimeout(()=>{if(n==='place')gP.place.userData.kio.visible=false;UIC.api.projet(n,true);if(h>=6&&h<=23.5)nuit(h);W[n]();fixe()},700)}}
+ // lien direct : ?projet=levis, damier, damierT, beige ou place ouvre la page sur ce projet, déjà affiché ; &heure=22.5 la même vue de nuit
+ {const q=new URLSearchParams(location.search),n=q.get('projet'),h=+q.get('heure'),al=()=>go(...VD(-57,-30,4.5,-68,-58,.5)),W={levis:()=>go(...VD(.5,45.8,4.8,20,41,1.8)),damier:al,damierT:al,beige:al,place:()=>go(...VD(-28,-26,6.5,-47,-16,.3))};
+  if(Object.hasOwn(W,n)){const fixe=()=>{if(goal)goal.k=1;kick(4)};setTimeout(fixe,0);setTimeout(()=>{UIC.api.projet(n,true);if(h>=6&&h<=23.5)nuit(h);W[n]();fixe()},700)}}
 }
 /*UIC-FIN*/
 })().catch(e=>{const l=document.querySelector('#load .et');if(l)l.textContent="La maquette n'a pas pu s'afficher sur cet appareil (affichage 3D indisponible ou mémoire insuffisante).";setTimeout(()=>{throw e})})</script></body></html>
